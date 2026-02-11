@@ -1,0 +1,239 @@
+/* WHAT: Imports the 'Lato' and 'Roboto' fonts from Google Fonts. */
+/* WHY: To make these fonts available for use throughout the stylesheet. */
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* WHAT: A universal selector that applies to all elements. */
+/* WHY: Resets default browser styles for consistent appearance across different browsers. */
+* {
+  margin: 0; /* Removes default outer spacing. */
+  padding: 0; /* Removes default inner spacing. */
+  box-sizing: border-box; /* Includes padding and border in the element's total width and height. */
+  font-family: "Inter", sans-serif; /* Sets a default modern, clean font. */
+}
+
+/* WHAT: Targets the root HTML element. */
+/* WHY: Enables smooth scrolling when navigating with anchor links (#). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* WHAT: Styles the main body of the document. */
+/* WHY: Sets up a flexible and centered layout for the main content. */
+body {
+  background: #f5efe6; /* A light, warm background color for the page. */
+  display: flex; /* Enables flexbox layout. */
+  justify-content: center; /* Horizontally centers the direct child (the .container). */
+  align-items: center; /* Vertically centers the direct child. */
+  min-height: 100vh; /* Ensures the body takes up at least the full height of the viewport. */
+  padding: 1rem; /* Adds some space around the container, especially on smaller screens. */
+}
+
+/* WHAT: Styles the main quiz container. */
+/* WHY: Creates a clean, card-like appearance for the quiz. */
+.container {
+  background-color: white; /* Sets a white background to contrast with the body. */
+  border-radius: 1rem; /* Rounds the corners for a softer look. */
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3); /* Adds a shadow to make the container "pop". */
+  width: 100%; /* Makes the container responsive to its parent's width. */
+  max-width: 600px; /* Prevents the container from becoming too wide on large screens. */
+  overflow: hidden; /* Hides anything that might stick out of the rounded corners. */
+  position: relative; /* Establishes a positioning context for absolute children if needed. */
+}
+
+/* --- SCREENS --- */
+/* These styles manage the visibility of different views within the quiz (start, quiz, results). */
+
+/* WHAT: Base style for all screens. */
+/* WHY: Hides all screens by default. */
+.screen {
+  display: none;
+  padding: 2rem; /* Adds internal spacing. */
+  text-align: center; /* Centers the text content. */
+}
+
+/* WHAT: Style for the currently active screen. */
+/* WHY: Makes the active screen visible by overriding the default 'display: none'. */
+.screen.active {
+  display: block;
+}
+
+/* --- START SCREEN --- */
+
+/* WHAT: Styles the main heading on the start screen. */
+/* WHY: Provides a prominent and branded title. */
+#start-screen h1 {
+  color: #e86a33; /* A distinct, energetic color for the title. */
+  margin-bottom: 20px; /* Adds space below the heading. */
+  font-size: 2.5rem; /* Makes the title large and impactful. */
+}
+
+/* WHAT: Styles the header area within the quiz screen. */
+/* WHY: Creates space below the question and score info. */
+.quiz-header {
+  margin-bottom: 2rem;
+}
+
+/* WHAT: Styles the question text itself. */
+/* WHY: Makes the question clear and readable. */
+#question-text {
+  color: #333; /* Dark grey for good readability. */
+  font-size: 1.5rem; /* Large enough to be easily read. */
+  margin-bottom: 1rem; /* Space between the question and the answers. */
+}
+
+/* WHAT: Styles the container for the score and question count. */
+/* WHY: Arranges this information neatly at the top of the quiz. */
+.quiz-info {
+  display: flex; /* Enables flexbox layout. */
+  justify-content: space-between; /* Pushes the child elements to opposite ends. */
+  color: #666; /* A lighter text color for secondary information. */
+  margin-bottom: 10px; /* Space below the info bar. */
+}
+
+/* WHAT: Styles the container for the answer buttons. */
+/* WHY: Organizes the answer buttons in a vertical list. */
+.answers-container {
+  display: flex; /* Enables flexbox layout. */
+  flex-direction: column; /* Stacks the answer buttons vertically. */
+  gap: 10px; /* Adds space between each answer button. */
+  margin-bottom: 25px; /* Adds space before the progress bar. */
+}
+
+/* WHAT: Base style for an answer button. */
+/* WHY: Creates a consistent, clickable look for all answer options. */
+.answer-btn {
+  background-color: #f8f0e5; /* A light, neutral background. */
+  color: #333; /* Dark text for readability. */
+  border: 2px solid #eadbc8; /* A subtle border. */
+  border-radius: 10px; /* Rounded corners. */
+  padding: 1rem; /* Ample clickable area and inner spacing. */
+  cursor: pointer; /* Changes the cursor to a hand to indicate it's clickable. */
+  text-align: left; /* Aligns text to the left for standard reading. */
+  transition: all 0.3s ease; /* Smoothly animates changes to background and border. */
+}
+
+/* WHAT: Hover state for an answer button. */
+/* WHY: Provides visual feedback when the user's mouse is over an option. */
+.answer-btn:hover {
+  background-color: #eadbc8; /* Darkens the button slightly. */
+  border-color: #dac0ae; /* Darkens the border slightly. */
+}
+
+/* WHAT: Style for a correct answer button after selection. */
+/* WHY: Gives clear visual feedback that the selected answer was correct. */
+.answer-btn.correct {
+  background-color: #e6fff0; /* A light green background. */
+  border-color: #a3f0c4; /* A green border. */
+  color: #28a745; /* Green text. */
+}
+
+/* WHAT: Style for an incorrect answer button after selection. */
+/* WHY: Gives clear visual feedback that the selected answer was wrong. */
+.answer-btn.incorrect {
+  background-color: #fff0f0; /* A light red background. */
+  border-color: #ffbdbd; /* A red border. */
+  color: #dc3545; /* Red text. */
+}
+
+/* WHAT: Styles the container for the progress bar. */
+/* WHY: Creates the track that the progress bar will fill. */
+.progress-bar {
+  height: 10px; /* A thin, unobtrusive height. */
+  background-color: #f8f0e5; /* A light background color for the track. */
+  border-radius: 5px; /* Rounded corners. */
+  overflow: hidden; /* Ensures the inner progress bar also has rounded corners. */
+  margin-top: 20px; /* Space above the progress bar. */
+}
+
+/* WHAT: Styles the actual progress indicator. */
+/* WHY: Fills the progress bar to show how far the user is through the quiz. */
+.progress {
+  height: 100%; /* Fills the parent's height. */
+  background-color: #e86a33; /* Uses the brand color for the fill. */
+  width: 0%; /* Starts with no progress. Width is updated by JavaScript. */
+  transition: width 0.3s ease; /* Smoothly animates the width change. */
+}
+
+/* --- RESULT SCREEN --- */
+
+/* WHAT: Styles the heading on the result screen. */
+/* WHY: Provides a clear title for the final results page. */
+#result-screen h1 {
+  color: #e86a33; /* Consistent brand color. */
+  margin-bottom: 30px; /* Extra space below the title. */
+}
+
+/* WHAT: Styles the box containing the final score details. */
+/* WHY: Creates a visually distinct area for the score summary. */
+.result-info {
+  background-color: #f8f0e5; /* A light background to group the info. */
+  border-radius: 10px; /* Rounded corners. */
+  padding: 20px; /* Inner spacing. */
+  margin-bottom: 30px; /* Space before the final message. */
+}
+
+/* WHAT: Styles the paragraphs within the result info box. */
+/* WHY: Ensures the score text is large and readable. */
+.result-info p {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* WHAT: Styles the final message (e.g., "Great job!"). */
+/* WHY: Makes the congratulatory message stand out. */
+#result-message {
+  font-size: 1.5rem; /* Large font size. */
+  font-weight: 600; /* Bolder text. */
+  color: #e86a33; /* Brand color to grab attention. */
+}
+
+/* WHAT: Base style for all primary buttons (Start, Restart). */
+/* WHY: Creates a consistent and clear call-to-action button style. */
+button {
+  background-color: #e86a33; /* Main brand color for high visibility. */
+  color: white; /* White text for high contrast. */
+  border: none; /* Removes the default browser border. */
+  border-radius: 10px; /* Rounded corners. */
+  padding: 15px 30px; /* Generous padding to make the button easy to click. */
+  font-size: 1.1rem; /* Readable text size. */
+  cursor: pointer; /* Indicates the element is clickable. */
+  transition: background-color 0.3s ease; /* Smooth hover effect. */
+}
+
+/* WHAT: Hover state for primary buttons. */
+/* WHY: Provides feedback when the user hovers over the button. */
+button:hover {
+  background-color: #d45b28; /* A slightly darker shade of the brand color. */
+}
+
+/* --- RESPONSIVE DESIGN --- */
+/* WHAT: A media query that applies styles only on screens 500px wide or smaller. */
+/* WHY: To adjust the layout and font sizes for better readability on mobile devices. */
+@media (max-width: 500px) {
+  /* Reduce padding on all screens to maximize space. */
+  .screen {
+    padding: 1rem;
+  }
+
+  /* Reduce the size of the main title on the start screen. */
+  #start-screen h1 {
+    font-size: 2rem;
+  }
+
+  /* Reduce the font size of the question text. */
+  #question-text {
+    font-size: 1.3rem;
+  }
+
+  /* Reduce padding on answer buttons to fit more content. */
+  .answer-btn {
+    padding: 12px;
+  }
+
+  /* Reduce padding and font size on primary buttons. */
+  button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
